@@ -1,0 +1,57 @@
+{
+  "$schema": "https://javainsider.github.io/smart-label/schema/label-template-1.0.schema.json",
+  "schemaVersion": "1.0",
+  "id": "shipping-4x6",
+  "name": "Shipping label 4 x 6 in",
+  "description": "Standard thermal shipping label with sender and recipient addresses, service level, and tracking barcode.",
+  "version": 1,
+  "page": { "width": 4, "height": 6, "unit": "in", "dpi": 203 },
+  "fields": {
+    "fromName":    { "type": "string", "required": true, "sample": "Acme Warehouse" },
+    "fromAddress": { "type": "string", "required": true, "sample": "100 Industrial Way\nCharlotte, NC 28202" },
+    "toName":      { "type": "string", "required": true, "sample": "Jane Smith" },
+    "toAddress":   { "type": "string", "required": true, "sample": "42 Maple Street, Apt 3\nRaleigh, NC 27601" },
+    "service":     { "type": "string", "default": "GROUND", "sample": "2-DAY" },
+    "weight":      { "type": "string", "sample": "2.4 lb" },
+    "tracking":    { "type": "string", "required": true, "sample": "1Z999AA10123456784" },
+    "orderNo":     { "type": "string", "sample": "SO-558120" }
+  },
+  "sections": [
+    {
+      "id": "sender",
+      "elements": [
+        { "id": "from-label", "type": "text", "x": 0.15, "y": 0.15, "w": 0.6, "h": 0.2, "value": "FROM",
+          "font": { "size": 7, "weight": "bold" } },
+        { "id": "from", "type": "text", "x": 0.15, "y": 0.35, "w": 2.4, "h": 0.7,
+          "value": "{{fromName}}\n{{fromAddress}}", "font": { "size": 8 }, "overflow": "wrap" },
+        { "id": "service", "type": "text", "x": 2.7, "y": 0.15, "w": 1.15, "h": 0.6, "value": "{{service}}",
+          "font": { "size": 18, "weight": "bold" }, "align": "right", "overflow": "shrink" },
+        { "id": "weight", "type": "text", "x": 2.7, "y": 0.8, "w": 1.15, "h": 0.25, "value": "{{weight}}",
+          "font": { "size": 8 }, "align": "right", "visibleIf": "{{weight}}" },
+        { "id": "rule-1", "type": "line", "x": 0.1, "y": 1.15, "w": 3.8, "thickness": 0.02 }
+      ]
+    },
+    {
+      "id": "recipient",
+      "elements": [
+        { "id": "to-label", "type": "text", "x": 0.15, "y": 1.3, "w": 0.6, "h": 0.25, "value": "SHIP TO",
+          "font": { "size": 9, "weight": "bold" } },
+        { "id": "to", "type": "text", "x": 0.4, "y": 1.6, "w": 3.4, "h": 1.3,
+          "value": "{{toName}}\n{{toAddress}}", "font": { "size": 14 }, "overflow": "wrap", "maxLines": 5 },
+        { "id": "rule-2", "type": "line", "x": 0.1, "y": 3.05, "w": 3.8, "thickness": 0.04 }
+      ]
+    },
+    {
+      "id": "tracking",
+      "elements": [
+        { "id": "tracking-label", "type": "text", "x": 0.15, "y": 3.2, "w": 2, "h": 0.25, "value": "TRACKING #",
+          "font": { "size": 8, "weight": "bold" } },
+        { "id": "tracking-barcode", "type": "barcode", "x": 0.3, "y": 3.5, "w": 3.4, "h": 1.3,
+          "symbology": "CODE128", "value": "{{tracking}}", "humanReadable": true },
+        { "id": "rule-3", "type": "line", "x": 0.1, "y": 5.15, "w": 3.8, "thickness": 0.02 },
+        { "id": "order", "type": "text", "x": 0.15, "y": 5.3, "w": 3.7, "h": 0.3, "value": "Order {{orderNo}}",
+          "font": { "size": 9 }, "visibleIf": "{{orderNo}}" }
+      ]
+    }
+  ]
+}

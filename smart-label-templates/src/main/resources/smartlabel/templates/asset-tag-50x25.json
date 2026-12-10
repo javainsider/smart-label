@@ -1,0 +1,35 @@
+{
+  "$schema": "https://javainsider.github.io/smart-label/schema/label-template-1.0.schema.json",
+  "schemaVersion": "1.0",
+  "id": "asset-tag-50x25",
+  "name": "Inventory / asset tag",
+  "description": "50 x 25 mm asset tag with owner, asset ID, QR code and a bordered layout.",
+  "version": 1,
+  "page": { "width": 50, "height": 25, "unit": "mm", "dpi": 300 },
+  "fields": {
+    "owner":     { "type": "string", "required": true, "sample": "Acme IT Department" },
+    "assetId":   { "type": "string", "required": true, "sample": "IT-004821" },
+    "assetName": { "type": "string", "sample": "Laptop - ThinkPad T14" },
+    "lookupUrl": { "type": "string", "required": true, "sample": "https://assets.example.com/IT-004821" }
+  },
+  "sections": [
+    {
+      "id": "frame",
+      "elements": [
+        { "id": "border", "type": "rect", "x": 0.8, "y": 0.8, "w": 48.4, "h": 23.4, "thickness": 0.4, "radius": 1.5 }
+      ]
+    },
+    {
+      "id": "body",
+      "elements": [
+        { "id": "owner", "type": "text", "x": 2.5, "y": 2.5, "w": 27, "h": 4, "value": "PROPERTY OF {{owner}}",
+          "font": { "size": 6, "weight": "bold" }, "overflow": "shrink" },
+        { "id": "asset-id", "type": "text", "x": 2.5, "y": 8, "w": 27, "h": 7, "value": "{{assetId}}",
+          "font": { "size": 14, "weight": "bold" }, "overflow": "shrink" },
+        { "id": "asset-name", "type": "text", "x": 2.5, "y": 16, "w": 27, "h": 6, "value": "{{assetName}}",
+          "font": { "size": 6 }, "overflow": "wrap", "maxLines": 2, "visibleIf": "{{assetName}}" },
+        { "id": "qr", "type": "qrcode", "x": 31, "y": 3, "size": 18, "value": "{{lookupUrl}}", "ecc": "Q" }
+      ]
+    }
+  ]
+}
