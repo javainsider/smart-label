@@ -1,0 +1,44 @@
+{
+  "$schema": "https://javainsider.github.io/smart-label/schema/label-template-1.0.schema.json",
+  "schemaVersion": "1.0",
+  "id": "retail-shelf-50x30",
+  "name": "Retail shelf price tag",
+  "description": "50 x 30 mm shelf edge label with product name, price, barcode and QR link.",
+  "version": 1,
+  "page": { "width": 50, "height": 30, "unit": "mm", "dpi": 203 },
+  "fields": {
+    "name":    { "type": "string",  "required": true, "maxLength": 40, "sample": "Organic Coffee 500g" },
+    "price":   { "type": "decimal", "required": true, "format": "currency:USD", "sample": 4.99 },
+    "sku":     { "type": "string",  "required": true, "sample": "012345678905" },
+    "onSale":  { "type": "boolean", "default": false, "sample": true },
+    "url":     { "type": "string",  "default": "", "sample": "https://example.com/p/012345678905" }
+  },
+  "sections": [
+    {
+      "id": "header",
+      "elements": [
+        { "id": "name", "type": "text", "x": 2, "y": 1.5, "w": 46, "h": 5.5, "value": "{{name}}",
+          "font": { "size": 9, "weight": "bold" }, "overflow": "shrink" },
+        { "id": "divider", "type": "line", "x": 2, "y": 7.5, "w": 46, "thickness": 0.3 }
+      ]
+    },
+    {
+      "id": "body",
+      "elements": [
+        { "id": "price", "type": "text", "x": 2, "y": 9, "w": 32, "h": 10, "value": "{{price}}",
+          "font": { "size": 22, "weight": "bold" } },
+        { "id": "sale-badge", "type": "text", "x": 2, "y": 18.5, "w": 14, "h": 3, "value": "SALE",
+          "font": { "size": 6, "weight": "bold" }, "visibleIf": "{{onSale}}" },
+        { "id": "qr", "type": "qrcode", "x": 37, "y": 9, "size": 11, "value": "{{url}}", "ecc": "M",
+          "visibleIf": "{{url}}" }
+      ]
+    },
+    {
+      "id": "footer",
+      "elements": [
+        { "id": "barcode", "type": "barcode", "x": 2, "y": 22, "w": 32, "h": 7, "symbology": "UPCA",
+          "value": "{{sku}}", "humanReadable": true }
+      ]
+    }
+  ]
+}
