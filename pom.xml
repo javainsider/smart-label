@@ -62,7 +62,7 @@
     <pdfbox.version>3.0.4</pdfbox.version>
     <zxing.version>3.5.3</zxing.version>
     <junit.version>5.11.4</junit.version>
-    <assertj.version>3.27.2</assertj.version>
+    <assertj.version>3.27.7</assertj.version>
     <spring-boot.version>3.4.1</spring-boot.version>
 
     <!-- Plugin versions -->
